@@ -43,3 +43,25 @@ body {
 .text-glow-hard {
   text-shadow: 0 0 2px rgba(245, 239, 230, 1), 0 0 6px rgba(245, 239, 230, 0.85);
 }
+
+/* Put this in globals.css (or any global stylesheet) */
+
+.menu-splide {
+  position: relative;
+}
+
+/* Pagination (dots) position */
+.menu-splide .splide__pagination {
+  bottom: -10px; /* move down/up as you need */
+}
+
+/* Optional dot style */
+.menu-splide .splide__pagination__page {
+  opacity: 0.35;
+  transform: scale(0.95);
+}
+
+.menu-splide .splide__pagination__page.is-active {
+  opacity: 1;
+  transform: scale(1);
+}

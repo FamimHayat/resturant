@@ -1,34 +1,53 @@
 import Image from "next/image";
-import Link from "next/link";
-import React from "react";
 
 const Banner = () => {
   return (
-    <section className="relative h-[70vh] w-full">
-      {/* Background Image */}
-      <Image
-        src="/banner.jpg"
-        alt="Restaurant banner"
-        fill
-        priority
-        className="object-cover"
-      />
+    <section className="relative grid h-[95dvh] grid-cols-1 md:grid-cols-2">
+      {/* Pizza Image */}
+      <div className="relative">
+        <Image
+          src="/banner-pizza.webp"
+          alt="Pizza banner"
+          fill
+          priority
+          className="object-cover"
+        />
 
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/40" />
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/40" />
+      </div>
 
-      {/* Text Content */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="text-glow px-8 py-6 rounded-2xl text-center">
-          <h1 className="text-4xl md:text-7xl font-bold text-white mb-10">
-            Fine Dining Experience
+      {/* Burger Image */}
+      <div className="relative hidden md:block">
+        <Image
+          src="/banner-burger.webp"
+          alt="Burger banner"
+          fill
+          priority
+          className="object-cover"
+        />
+
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/20 md:bg-black/40" />
+      </div>
+
+      {/* Centered Text */}
+      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-center">
+        <div className=" px-6">
+          <h1 className=" font-extrabold tracking-tight text-white text-6xl md:text-8xl lg:text-9xl text-glow">
+            Fresh & Hot
+            <span className="hidden md:block text-brand text-shadow border-b-4 border-b-white w-fit mx-auto">
+              Delicious Food
+            </span>
+            <span className="block md:hidden text-brand text-shadow border-b-4 border-b-white w-fit mx-auto mt-5">
+              Delicious
+              <br /> Food
+            </span>
           </h1>
-          <p className="mt-3 text-white/80 text-xl mb-10">
-            Taste the tradition, feel the luxury
+
+          <p className="mt-6 text-base text-white/85 md:text-lg">
+            Crafted with fresh ingredients and delivered hot to your door.
           </p>
-          <Link href={"/aboutus"} className="text-2xl text-white text-glow ">
-            about us
-          </Link>
         </div>
       </div>
     </section>
